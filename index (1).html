@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sliding Puzzle Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <label class="switch">
+    <input type="checkbox" id="dark-toggle" />
+    <span class="slider"></span>
+    Dark Mode
+  </label>
+
+  <h1>Sliding Puzzle Game</h1>
+
+  <div class="top-controls">
+    <label for="grid-size">Grid Size:</label>
+    <select id="grid-size">
+      <option value="3">3x3</option>
+      <option value="4">4x4</option>
+    </select>
+
+    <label for="tile-mode">Tile Mode:</label>
+    <select id="tile-mode">
+      <option value="image">Image</option>
+      <option value="number">Number</option>
+    </select>
+  </div>
+
+  <div id="puzzle-container"></div>
+
+  <div class="controls">
+    <button id="shuffle">🔀 Shuffle</button>
+    <p>Moves: <span id="move-count">0</span></p>
+    <p>Time: <span id="timer">00:00</span></p>
+  </div>
+
+  <audio id="move-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_6dcb8e20f2.mp3"></audio>
+  <audio id="win-sound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_248d09864b.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

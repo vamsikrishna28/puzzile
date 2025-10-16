@@ -1,0 +1,191 @@
+/* Base Styling */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  padding: 1rem;
+  margin: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.top-controls {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+#puzzle-container {
+  display: grid;
+  gap: 6px;
+  justify-content: center;
+  margin: 1rem auto;
+}
+
+/* Tile Styling */
+.tile {
+  width: 80px;
+  height: 80px;
+  font-size: 1.5rem;
+  background-color: #2196f3;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  user-select: none;
+  transition: background-color 0.2s, transform 0.1s;
+  background-size: cover;
+  background-position: center;
+  font-weight: bold;
+}
+
+.tile:hover:not(.empty) {
+  background-color: #1976d2;
+  transform: scale(1.05);
+}
+
+.tile.number-tile {
+  background-color: #2196f3;
+  color: white;
+}
+
+.tile.image-tile {
+  color: transparent;
+}
+
+.empty {
+  background-color: transparent;
+  cursor: default;
+}
+
+.controls {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+/* Buttons & Selects */
+button, select {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  margin: 0.3rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background-color: #fff;
+  color: #333;
+  transition: 0.3s ease;
+}
+
+button:hover, select:hover {
+  background-color: #eee;
+}
+
+/* Toggle Dark Mode */
+body.dark {
+  background: linear-gradient(135deg, #000428, #004e92);
+  color: #eee;
+}
+
+body.dark .tile.number-tile {
+  background-color: #444;
+  color: #fff;
+}
+
+body.dark .tile:hover:not(.empty) {
+  background-color: #666;
+}
+
+body.dark select,
+body.dark button {
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+body.dark .controls {
+  color: #ddd;
+}
+
+/* Toggle switch */
+.switch {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background-color: #ccc;
+  border-radius: 20px;
+  margin-right: 8px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #333;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* 📱 Mobile Styles */
+@media (max-width: 600px) {
+  .tile {
+    width: 60px;
+    height: 60px;
+    font-size: 1.2rem;
+  }
+
+  #puzzle-container {
+    gap: 5px;
+  }
+
+  .controls {
+    font-size: 0.95rem;
+  }
+
+  button, select {
+    font-size: 0.95rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .switch {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
